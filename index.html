@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digital Portfolio | Nguyễn Minh Nhật - 25022404</title>
+    <title>Digital Portfolio | Nguyễn Minh Nhật - Đại học Công Nghệ, ĐHQGHN</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,9 +36,90 @@
         .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.9rem; font-weight: 500; text-transform: uppercase; transition: color 0.3s; }
         .nav-links a:hover, .nav-links a.active { color: var(--text-main); border-bottom: 2px solid var(--accent-orange); padding-bottom: 4px; }
 
-        /* Hero tối giản - Chỉ chứa thẻ tên */
-        header.hero { min-height: 40vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 20px 40px 20px; }
-        .hero-info { background: rgba(255, 69, 0, 0.1); border: 1px solid var(--accent-orange); padding: 8px 20px; border-radius: 20px; font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-orange); font-weight: 600; box-shadow: 0 4px 20px rgba(255, 69, 0, 0.15); }
+        /* Giao diện Hero - Profile Card cải tiến */
+        header.hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 140px 20px 60px 20px;
+            background: radial-gradient(circle at center, rgba(255, 69, 0, 0.03) 0%, transparent 70%);
+        }
+
+        .hero-card {
+            background: var(--bg-secondary);
+            border: 2px solid var(--accent-orange);
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(255, 69, 0, 0.15);
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            max-width: 1100px;
+            width: 100%;
+            text-align: left;
+        }
+
+        .profile-details {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .serif-white.name {
+            font-family: var(--font-serif);
+            color: var(--text-main);
+            font-size: clamp(2.5rem, 4vw, 3.8rem);
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .university {
+            font-family: var(--font-serif);
+            color: var(--text-muted);
+            font-size: 1.4rem;
+            font-style: italic;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 5px;
+        }
+
+        .profile-info-list {
+            font-size: 1.05rem;
+            color: var(--text-body);
+            line-height: 1.8;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .profile-info-list p strong { color: var(--text-main); font-weight: 600; }
+        .profile-info-list p span { color: #fff; }
+        .profile-info-list .msv { color: var(--accent-orange); font-family: monospace; font-size: 1.2rem; font-weight: 700; }
+        
+        .goal-text {
+            color: var(--text-body);
+            font-style: italic;
+            text-align: justify;
+            background: rgba(255, 69, 0, 0.03);
+            border-left: 3px solid var(--accent-orange);
+            padding-left: 15px;
+            margin-top: 5px;
+        }
+
+        .profile-img {
+            width: 240px;
+            height: 240px;
+            border-radius: 12px;
+            border: 4px solid var(--accent-orange);
+            object-fit: cover;
+            object-position: center;
+            box-shadow: 0 0 30px rgba(255, 69, 0, 0.2);
+        }
 
         /* Sections */
         section { padding: 80px 10%; border-bottom: 1px solid var(--border-color); }
@@ -61,10 +142,8 @@
         .project-section h4 { font-size: 1.25rem; color: #fff; margin-bottom: 15px; border-left: 3px solid var(--accent-orange); padding-left: 12px; font-weight: 600; }
         .project-section p { color: var(--text-body); margin-bottom: 15px; text-align: justify; font-size: 1rem; }
         
-        /* Lists and Tables */
         .project-section ul, .project-section ol { padding-left: 20px; color: var(--text-body); margin-bottom: 20px; }
         .project-section li { margin-bottom: 8px; }
-        .project-section strong { color: #fff; }
         
         .custom-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.95rem; }
         .custom-table th, .custom-table td { padding: 12px 15px; border: 1px solid var(--border-color); text-align: left; }
@@ -73,7 +152,7 @@
 
         .naming-box { background-color: var(--bg-card); border: 1px dashed var(--accent-orange); padding: 18px; border-radius: 6px; font-family: monospace; color: var(--success-color); margin: 15px 0; font-size: 1.05rem; }
 
-        /* Dashboard Summary UI */
+        /* Dashboard UI */
         .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 40px; }
         .dashboard-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; padding: 25px; text-align: center; }
         .dashboard-card i { font-size: 2.5rem; color: var(--accent-orange); margin-bottom: 15px; }
@@ -81,11 +160,20 @@
         .dashboard-card .stat-num { font-size: 2.2rem; font-weight: 700; color: #fff; font-family: var(--font-serif); }
         .dashboard-card .stat-unit { color: var(--success-color); font-size: 1rem; font-weight: 600; }
 
-        /* Live Preview Component */
-        .upload-container { background: var(--bg-card); border: 2px dashed rgba(255, 69, 0, 0.3); border-radius: 6px; padding: 25px; text-align: center; margin-top: 25px; transition: all 0.3s; }
-        .upload-container:hover { border-color: var(--accent-orange); background: rgba(255, 69, 0, 0.02); }
-        .preview-area { margin-top: 20px; display: block; width: 100%; border-top: 1px solid var(--border-color); padding-top: 20px; }
-        .preview-area iframe { width: 100%; height: 500px; border: none; background: #fff; border-radius: 4px; }
+        .upload-container { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; padding: 25px; text-align: center; margin-top: 25px; }
+        .preview-area { margin-top: 10px; display: block; width: 100%; }
+        .preview-area iframe { width: 100%; height: 550px; border: none; background: #fff; border-radius: 4px; }
+        .preview-area img { max-width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--border-color); }
+
+        /* Responsive Mobile */
+        @media (max-width: 868px) {
+            nav { padding: 15px 20px; flex-direction: column; gap: 10px; }
+            .nav-links { gap: 15px; }
+            .hero-card { flex-direction: column-reverse; text-align: center; padding: 40px 20px; gap: 30px; }
+            .university { text-align: center; }
+            .goal-text { border-left: none; border-top: 2px solid var(--accent-orange); padding-left: 0; padding-top: 10px; }
+            section { padding: 40px 5%; }
+        }
 
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         footer { background-color: #050505; padding: 40px; text-align: center; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.9rem; }
@@ -96,14 +184,34 @@
     <nav>
         <a href="#home" class="nav-logo"><i class="fa-solid fa-code-branch"></i> PORTFOLIO SỐ</a>
         <ul class="nav-links">
-            <li><a href="#home">Tổng quan</a></li>
+            <li><a href="#home">Thông tin cá nhân</a></li>
             <li><a href="#projects">Sản phẩm môn học</a></li>
             <li><a href="#summary_section" style="color: var(--accent-orange); font-weight: 700;">Tổng kết kết quả</a></li>
         </ul>
     </nav>
 
     <header class="hero" id="home">
-        <div class="hero-info">Sinh viên: Nguyễn Minh Nhật — MSV: 25022404</div>
+        <div class="hero-card">
+            
+            <div class="profile-details">
+                <h1 class="serif-white name">Nguyễn Minh Nhật</h1>
+                <div class="university">Đại học Công Nghệ - Đại học Quốc gia Hà Nội</div>
+                
+                <div class="profile-info-list">
+                    <p><strong>Ngành học:</strong> <span>Công nghệ - Kỹ thuật điện tử viễn thông</span></p>
+                    <p><strong>Mã số sinh viên:</strong> <span class="msv">25022404</span></p>
+                    <p><strong>Ngày sinh:</strong> <span>22/08/2007</span></p>
+                    <p><strong>Sở thích:</strong> <span>Chơi game, tìm kiếm kiến thức về công nghệ mới</span></p>
+                    <p style="margin-top: 5px;"><strong>Mục tiêu học tập & Phát triển:</strong></p>
+                    <p class="goal-text">
+                        Tận dụng niềm đam mê khám phá công nghệ và tư duy phân tích nhạy bén để làm chủ các kiến thức chuyên ngành Điện tử viễn thông tại UET. Mục tiêu ngắn hạn là ứng dụng xuất sắc các công cụ AI hỗ trợ tối ưu hóa hiệu suất học tập phần mềm và phần cứng. Hướng tới mục tiêu dài hạn là trở thành một kỹ sư chuyên nghiệp, tham gia nghiên cứu và phát triển các hệ thống thông minh, vi mạch hoặc các giải pháp kết nối mạng thế hệ mới.
+                    </p>
+                </div>
+            </div>
+
+            <img src="z7897013946344_053d087f34d8c0f36305aede4bc01d77.jpg" alt="Ảnh chân dung Nguyễn Minh Nhật" class="profile-img">
+            
+        </div>
     </header>
 
     <section id="projects">
@@ -126,28 +234,25 @@
             <div id="p1" class="project-panel active">
                 <h3>Bài 1: Thao tác cơ bản với tệp tin và thư mục</h3>
                 <p class="project-meta">Mục 1.4 // Quản lý tài nguyên số hệ thống</p>
-                
                 <div class="project-section">
                     <h4>1. Quy trình thực hành cấu trúc hệ thống</h4>
                     <p>Hành trình xây dựng không gian lưu trữ số cá nhân an toàn và tối ưu trên máy tính Windows cá nhân được triển khai qua các bước cụ thể:</p>
                     <ol>
                         <li><strong>Khởi tạo thư mục gốc:</strong> Truy cập vào phân vùng hệ thống <code>This PC > Acer (C:)</code> và thiết lập một thư mục làm việc chính danh bộ nhận diện: <code>Thuc Hanh Nguyen Minh Nhat</code>.</li>
-                        <li><strong>Quản lý tệp lõi:</strong> Tiến hành tạo tệp tin văn bản thuần túy ban đầu mang tên <code>GhiChuQuanTrong.txt</code> trực tiếp tại thư mục làm việc để làm nơi ghi chép thông tin nhanh.</li>
-                        <li><strong>Phân cấp thư mục:</strong> Tạo tiếp thư mục con chuyên sâu mang tên <code>TaiLieu</code> để định hình mô hình phân cấp quản lý cấu trúc dữ liệu khoa học.</li>
-                        <li><strong>Điều phối tài nguyên:</strong> Tạo tệp <code>DiChuyen.txt</code> và thực hiện thao tác chuyển tiếp tệp tin này một cách an toàn vào bên trong thư mục con <code>TaiLieu</code>, tối ưu hóa sơ đồ cấu trúc cây.</li>
-                        <li><strong>Vệ sinh hệ thống:</strong> Thực hiện kiểm tra, rà soát và dọn dẹp các tệp tin tạm tại phân vùng <code>Recycle Bin</code> nhằm đảm bảo an toàn bảo mật và giải phóng tài nguyên phần cứng.</li>
+                        <li><strong>Quản lý tệp lõi:</strong> Tạo tệp văn bản thuần túy ban đầu mang tên <code>GhiChuQuanTrong.txt</code>.</li>
+                        <li><strong>Phân cấp thư mục:</strong> Tạo tiếp thư mục con chuyên sâu mang tên <code>TaiLieu</code>.</li>
+                        <li><strong>Điều phối tài nguyên:</strong> Tạo tệp <code>DiChuyen.txt</code> và thực hiện thao tác chuyển tiếp tệp tin này vào bên trong thư mục con <code>TaiLieu</code>.</li>
+                        <li><strong>Vệ sinh hệ thống:</strong> Thực hiện kiểm tra và dọn dẹp các tệp tin tạm tại phân vùng <code>Recycle Bin</code>.</li>
                     </ol>
                 </div>
-
                 <div class="project-section">
                     <h4>2. Tiêu chuẩn đặt tên tệp đồng bộ</h4>
                     <div class="naming-box">[YYYYMMDD]_[MaMon]_[TenVietTatSanPham]</div>
                 </div>
-
                 <div class="project-section">
-                    <h4>📄 Minh chứng thực tế hiển thị cố định</h4>
+                    <h4>📄 Minh chứng thực tế</h4>
                     <div class="upload-container">
-                        <div id="prev-p1" class="preview-area"><iframe src="BTAP.pdf"></iframe></div>
+                        <div class="preview-area"><iframe src="BTAP.pdf"></iframe></div>
                     </div>
                 </div>
             </div>
@@ -155,17 +260,15 @@
             <div id="p2" class="project-panel">
                 <h3>Bài 2: Tìm kiếm và đánh giá thông tin khoa học</h3>
                 <p class="project-meta">Mục 2.4 // Ứng dụng bộ tiêu chí đánh giá CRAAP</p>
-                
                 <div class="project-section">
                     <h4>1. Chủ đề & Phạm vi học thuật nghiên cứu</h4>
                     <p><strong>Chủ đề lựa chọn:</strong> Tác động của Trí tuệ nhân tạo (AI) và AI tạo sinh (Generative AI) đến năng suất lao động trong doanh nghiệp.</p>
-                    <p><strong>Lý do chọn đề tài:</strong> Trong kỷ nguyên Cách mạng 4.0, các hệ thống Generative AI (ChatGPT, Gemini) bùng nổ mạnh mẽ. Khác với các mô hình phân tích dữ liệu cũ, AI tạo sinh có thể tự sáng tạo nội dung, lập trình và xử lý nhận thức phức tạp. Nghiên cứu tập trung giải quyết bài toán cốt lõi: Liệu AI là trợ lực tăng cường năng suất lao động hay là nguy cơ thay thế vị trí con người?</p>
+                    <p><strong>Lý do chọn đề tài:</strong> Nghiên cứu tập trung giải quyết bài toán cốt lõi: Liệu AI là trợ lực tăng cường năng suất lao động hay là nguy cơ thay thế vị trí con người?</p>
                 </div>
-
                 <div class="project-section">
-                    <h4>📄 Minh chứng thực tế hiển thị cố định</h4>
+                    <h4>📄 Minh chứng thực tế</h4>
                     <div class="upload-container">
-                        <div id="prev-p2" class="preview-area"><iframe src="tuan2AI.pdf"></iframe></div>
+                        <div class="preview-area"><iframe src="tuan2AI.pdf"></iframe></div>
                     </div>
                 </div>
             </div>
@@ -173,16 +276,24 @@
             <div id="p3" class="project-panel">
                 <h3>Bài 3: Kỹ nghệ viết Prompt hiệu quả học tập</h3>
                 <p class="project-meta">Mục 3.4 // Khung kỹ năng viết Prompt cấu trúc CREATE</p>
-                
                 <div class="project-section">
                     <h4>1. Thử nghiệm thực tế trên 3 tác vụ cốt lõi</h4>
                     <p>Thực hiện kiểm thử viết câu lệnh tối ưu hóa trên mô hình ngôn ngữ lớn LLMs bao gồm tác vụ: Tóm tắt văn bản biến đổi khí hậu, giải thích Blockchain dễ hiểu và xây dựng câu hỏi ôn tập lịch sử Thế chiến 2.</p>
                 </div>
+                
+                <div class="project-section">
+                    <h4>📸 Hình ảnh minh chứng chạy AI thực tế</h4>
+                    <div class="upload-container">
+                        <div class="preview-area">
+                            <img src="image_e681f9.png" alt="Ảnh minh chứng tương tác Prompt AI">
+                        </div>
+                    </div>
+                </div>
 
                 <div class="project-section">
-                    <h4>📄 Minh chứng thực tế hiển thị cố định</h4>
+                    <h4>📄 Báo cáo chi tiết đính kèm</h4>
                     <div class="upload-container">
-                        <div id="prev-p3" class="preview-area"><iframe src="tuan3Prompt.pdf"></iframe></div>
+                        <div class="preview-area"><iframe src="tuan3Prompt.pdf"></iframe></div>
                     </div>
                 </div>
             </div>
@@ -190,50 +301,44 @@
             <div id="p4" class="project-panel">
                 <h3>Bài 4: Công cụ hợp tác đám mây và làm việc nhóm</h3>
                 <p class="project-meta">Mục 4.4 // Kỹ năng cộng tác đa nền tảng</p>
-                
                 <div class="project-section">
                     <h4>1. Hệ sinh thái công nghệ kỹ thuật số ứng dụng</h4>
                     <p>Ứng dụng nhuần nhuyễn bộ công cụ phân cấp quản trị dự án thông qua Trello, Slack phối hợp cùng Google Workspace đám mây.</p>
                 </div>
-
                 <div class="project-section">
-                    <h4>📄 Minh chứng thực tế hiển thị cố định</h4>
+                    <h4>📄 Minh chứng thực tế</h4>
                     <div class="upload-container">
-                        <div id="prev-p4" class="preview-area"><iframe src="tuan4Collaboration.pdf"></iframe></div>
+                        <div class="preview-area"><iframe src="tuan4Collaboration.pdf"></iframe></div>
                     </div>
                 </div>
             </div>
 
             <div id="p5" class="project-panel">
                 <h3>Bài 5: Sáng tạo nội dung số bằng AI tạo sinh</h3>
-                <p class="project-meta">Mục 5.4 // Quy trình phối hợp Multi-AI Toolchain hiệu năng cao</p>
-                
+                <p class="project-meta">Mục 5.4 // Quy trình phối hợp Multi-AI Toolchain</p>
                 <div class="project-section">
                     <h4>1. Tổng quan dự án thực hành cá nhân</h4>
-                    <p>Chiến dịch sáng tạo nội dung số kép mang tên <em>"Sống Xanh - Hành trình nhỏ, Tác động lớn"</em> lồng ghép sự bổ trợ của ChatGPT, DALL-E 3 và Canva AI.</p>
+                    <p>Chiến dịch sáng tạo nội dung số kép mang tên "Sống Xanh - Hành trình nhỏ, Tác động lớn" lồng ghép sự bổ trợ của ChatGPT, DALL-E 3 và Canva AI.</p>
                 </div>
-
                 <div class="project-section">
-                    <h4>📄 Minh chứng thực tế hiển thị cố định</h4>
+                    <h4>📄 Minh chứng thực tế</h4>
                     <div class="upload-container">
-                        <div id="prev-p5" class="preview-area"><iframe src="tuan5CreativeAI.pdf"></iframe></div>
+                        <div class="preview-area"><iframe src="tuan5CreativeAI.pdf"></iframe></div>
                     </div>
                 </div>
             </div>
 
             <div id="p6" class="project-panel">
                 <h3>Bài 6: Đạo đức công nghệ & Sử dụng AI có trách nhiệm</h3>
-                <p class="project-meta">Mục 6.4 // Thực thi liêm chính học thuật trong kỷ nguyên số</p>
-                
+                <p class="project-meta">Mục 6.4 // Thực thi liêm chính học thuật</p>
                 <div class="project-section">
                     <h4>1. Bộ nguyên tắc đạo đức cốt lõi</h4>
                     <p>Xây dựng hệ quy tắc liêm chính học thuật cá nhân: Kiểm chứng chéo nguồn tin, minh bạch tỷ lệ đóng góp của AI và tuân thủ an toàn bảo mật.</p>
                 </div>
-
                 <div class="project-section">
-                    <h4>📄 Minh chứng thực tế hiển thị cố định</h4>
+                    <h4>📄 Minh chứng thực tế</h4>
                     <div class="upload-container">
-                        <div id="prev-p6" class="preview-area"><iframe src="tuan6EthicsAI.pdf"></iframe></div>
+                        <div class="preview-area"><iframe src="tuan6EthicsAI.pdf"></iframe></div>
                     </div>
                 </div>
             </div>
@@ -268,8 +373,6 @@
 
             <div class="project-section">
                 <h4>1. Bảng theo dõi phân cấp sản phẩm và trạng thái học thuật</h4>
-                <p>Cấu trúc lưu trữ và hiển thị minh chứng số hóa tương ứng với từng bài học cụ thể:</p>
-                
                 <table class="custom-table">
                     <thead>
                         <tr>
@@ -281,48 +384,12 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>Bài 1: Thao tác Tệp tin & Thư mục</td>
-                            <td>Quản lý tài nguyên, Hệ trúc cây dữ liệu Windows</td>
-                            <td><code>BTAP.pdf</code></td>
-                            <td style="color: var(--success-color);">● Sẵn sàng</td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td>Bài 2: Đánh giá thông tin CRAAP</td>
-                            <td>Nghiên cứu khoa học, Thẩm định nguồn tin học thuật</td>
-                            <td><code>tuan2AI.pdf</code></td>
-                            <td style="color: var(--success-color);">● Sẵn sàng</td>
-                        </tr>
-                        <tr>
-                            <td>3</td>
-                            <td>Bài 3: Kỹ nghệ Prompt CREATE</td>
-                            <td>Làm việc tối ưu, trích xuất dữ liệu với LLMs</td>
-                            <td><code>tuan3Prompt.pdf</code></td>
-                            <td style="color: var(--success-color);">● Sẵn sàng</td>
-                        </tr>
-                        <tr>
-                            <td>4</td>
-                            <td>Bài 4: Công cụ hợp tác đám mây</td>
-                            <td>Quản trị dự án phối hợp Trello, Slack, Workspace</td>
-                            <td><code>tuan4Collaboration.pdf</code></td>
-                            <td style="color: var(--success-color);">● Sẵn sàng</td>
-                        </tr>
-                        <tr>
-                            <td>5</td>
-                            <td>Bài 5: Sáng tạo nội dung với Gen-AI</td>
-                            <td>Quy trình phối hợp Multi-AI Toolchain xử lý ảnh/văn bản</td>
-                            <td><code>tuan5CreativeAI.pdf</code></td>
-                            <td style="color: var(--success-color);">● Sẵn sàng</td>
-                        </tr>
-                        <tr>
-                            <td>6</td>
-                            <td>Bài 6: Đạo đức & Liêm chính AI</td>
-                            <td>Xây dựng bộ nguyên tắc sử dụng công nghệ có trách nhiệm</td>
-                            <td><code>tuan6EthicsAI.pdf</code></td>
-                            <td style="color: var(--success-color);">● Sẵn sàng</td>
-                        </tr>
+                        <tr><td>1</td><td>Bài 1: Thao tác Tệp & Thư mục</td><td>Hệ trục cây dữ liệu Windows</td><td><code>BTAP.pdf</code></td><td style="color: var(--success-color);">● Sẵn sàng</td></tr>
+                        <tr><td>2</td><td>Bài 2: Đánh giá CRAAP</td><td>Thẩm định nguồn tin học thuật</td><td><code>tuan2AI.pdf</code></td><td style="color: var(--success-color);">● Sẵn sàng</td></tr>
+                        <tr><td>3</td><td>Bài 3: Kỹ nghệ Prompt CREATE</td><td>Trích xuất dữ liệu với LLMs</td><td><code>tuan3Prompt.pdf</code></td><td style="color: var(--success-color);">● Sẵn sàng</td></tr>
+                        <tr><td>4</td><td>Bài 4: Công cụ hợp tác đám mây</td><td>Quản trị dự án Trello, Slack, Workspace</td><td><code>tuan4Collaboration.pdf</code></td><td style="color: var(--success-color);">● Sẵn sàng</td></tr>
+                        <tr><td>5</td><td>Bài 5: Sáng tạo nội dung Gen-AI</td><td>Quy trình Multi-AI Toolchain xử lý ảnh/văn bản</td><td><code>tuan5CreativeAI.pdf</code></td><td style="color: var(--success-color);">● Sẵn sàng</td></tr>
+                        <tr><td>6</td><td>Bài 6: Đạo đức & Liêm chính AI</td><td>Bộ nguyên tắc sử dụng công nghệ có trách nhiệm</td><td><code>tuan6EthicsAI.pdf</code></td><td style="color: var(--success-color);">● Sẵn sàng</td></tr>
                     </tbody>
                 </table>
             </div>
